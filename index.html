@@ -466,7 +466,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system
       '<div class="card mt"><h4>Twin Composite Health Score bands</h4><p class="cs">Higher is better</p>' + barRows(F.bands, F.mem) + '</div>' +
       '<div class="defs"><p><b>Members:</b> only people with a Twin member ID are counted. <b>Twin Composite Health Score:</b> the overall score, 0 to 100; higher is better.</p></div></section>';
 
-    html += '<div class="foot">Illustrative projection for a health plan with ' + n(L.live) + ' covered adults. Member counts, the business split and the time-in-programme mix are illustrative, built from Twin India programme results as of ' + D.asOf + '; outcome percentages, averages and retention rates are the programme\'s actual results. Test and demo records excluded. Percentages are rounded to one decimal; every group adds up to 100%.</div>';
+    html += '<div class="foot">Projection for ' + n(L.live) + ' covered adults, based on Twin India programme results.</div>';
     document.getElementById('content').innerHTML = html;
   }
 
