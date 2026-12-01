@@ -169,7 +169,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system
 <div class="wrap">
 <nav class="toc" aria-label="Sections">
   <a href="#q3">Live members and HbA1c</a><a href="#q5">HbA1c and BMI cut-offs</a><a href="#snapshot">Health at the start</a>
-  <a href="#outcomes">Metabolic outcomes</a><a href="#progress">Progress over time</a><a href="#mscores">Metabolic scores</a><a href="#mental">Mental health</a><a href="#facescan">Facial scan and TCHS</a>
+  <a href="#outcomes">Metabolic outcomes</a><a href="#progress">Progress over time</a><a href="#mscores">Metabolic scores</a><a href="#mental">Mental health</a><a href="#tchs">Twin Composite Health Score</a>
 </nav>
 <div id="content"><div class="card">Loading the latest numbers…</div></div>
 </div>
@@ -383,11 +383,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system
       '<div class="note">Live members with diabetes · ' + n(Q.n) + ' with a baseline HbA1c and BMI</div></div></div>' +
       '<div class="kpis k4">' +
       kpi('', 'Mean BMI', Q.meanBmi.toFixed(1), 'Median ' + Q.medBmi.toFixed(1)) +
-      kpi('', 'Mean weight', Q.meanWt.toFixed(1) + ' <small>kg</small>', 'KP headline cohort: about 97 kg. Members at BMI 30 or above: ' + Q.obWt.toFixed(1) + ' kg') +
+      kpi('', 'Mean weight', Q.meanWt.toFixed(1) + ' <small>kg</small>', 'Members at BMI 30 or above: ' + Q.obWt.toFixed(1) + ' kg') +
       kpi('', 'Mean age', Math.round(Q.ageMean) + ' <small>years</small>', '<b>' + pc(Q.ageU50, Q.ageN) + '</b> are under 50') +
       kpi('', 'BMI below 30', pc(below30, Q.n), n(below30) + ' members · ' + pc(mid, Q.n) + ' are at 23 to 29.9') +
       '</div><div class="grid g2"><div class="card"><h4>Baseline BMI</h4><p class="cs">Share of members at each BMI level</p>' + barRows(Q.bmiBands, Q.n) + '</div>' +
-      '<div class="card"><h4>Who the KP headline cut-offs would include</h4><p class="cs">Baseline HbA1c and BMI</p><div class="quad">' +
+      '<div class="card"><h4>Who the HbA1c 8.5% and BMI 30 cut-offs would include</h4><p class="cs">Baseline HbA1c and BMI</p><div class="quad">' +
       '<div></div><div class="h">BMI 30 or above</div><div class="h">BMI below 30</div><div class="rh">HbA1c 8.5% or above</div>' +
       '<div class="q both" tabindex="0" data-tip="Meets both cut-offs: ' + n(Q.grid.hi_ob) + ' members (' + pc(Q.grid.hi_ob, Q.n) + ')"><b>' + n(Q.grid.hi_ob) + '</b><span>' + pc(Q.grid.hi_ob, Q.n) + '</span><em>Meets both cut-offs</em></div>' +
       '<div class="q" tabindex="0" data-tip="HbA1c 8.5% or above, BMI below 30: ' + n(Q.grid.hi_nob) + ' members (' + pc(Q.grid.hi_nob, Q.n) + ')"><b>' + n(Q.grid.hi_nob) + '</b><span>' + pc(Q.grid.hi_nob, Q.n) + '</span></div>' +
@@ -398,7 +398,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system
       '<div class="sub-h"><h3>Results by baseline BMI — members with diabetes</h3><span class="note">From the HbA1c movement group, with a baseline BMI · latest HbA1c a median ' + n(D.bmiMedDays) + ' days after activation</span></div>' +
       '<div class="card"><h4>HbA1c, remission and weight by baseline BMI</h4><p class="cs">BMI 23 to 29.9 highlighted</p><div class="tblwrap">' + bmiTable(D.bmiOut) + '</div>' +
       '<div class="callout">HbA1c fell by a similar amount at every BMI level, and about 1 in 5 members reached remission without medicines at every level. Weight loss was larger at higher BMI.</div></div>' +
-      '<div class="grid g32 mt"><div class="card"><h4>Members starting at HbA1c 8.5% or above</h4><p class="cs">The KP headline HbA1c group, by baseline BMI</p><div class="tblwrap">' + hiTable(D.bmiOut) + '</div></div>' +
+      '<div class="grid g32 mt"><div class="card"><h4>Members starting at HbA1c 8.5% or above</h4><p class="cs">By baseline BMI</p><div class="tblwrap">' + hiTable(D.bmiOut) + '</div></div>' +
       '<div class="card"><h4>What is linked to the size of the HbA1c fall</h4><p class="cs">Share of the difference in HbA1c change between members</p>' +
       '<div class="brow" tabindex="0" data-tip="Baseline HbA1c accounts for about ' + r2a + '% of the variation in HbA1c change"><div class="blbl">Baseline HbA1c</div><div class="btrack"><div class="bar" style="width:' + r2a + '%;background:var(--teal)"></div></div><div class="bval"><b>about ' + r2a + '%</b></div></div>' +
       '<div class="brow" tabindex="0" data-tip="Baseline BMI accounts for ' + (r2b < 1 ? 'under 1%' : 'about ' + Math.round(r2b) + '%') + ' of the variation in HbA1c change"><div class="blbl">Baseline BMI</div><div class="btrack"><div class="bar" style="width:' + Math.max(r2b, 0.8).toFixed(1) + '%;background:var(--teal)"></div></div><div class="bval"><b>' + (r2b < 1 ? 'under 1%' : 'about ' + Math.round(r2b) + '%') + '</b></div></div>' +
@@ -455,15 +455,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system
       '<div class="defs"><p>Responses without a member ID are not included. <b>Live members</b> = members marked active in the questionnaire responses.</p>' +
       '<p><b>Scoring:</b> PHQ-9 0 to 27, GAD-7 0 to 21, PSS-10 0 to 40 (items 4, 5, 7 and 8 reverse-scored; where more than one option was ticked, the average of the ticked options is used). Bands as shown on each card.</p></div></section>';
 
-    html += '<section class="panel" id="facescan"><div class="qhead"><div><div class="l"><h2>Facial scan and Twin Composite Health Score</h2></div><div class="note">Most recent face scan per member, ' + F.first + ' to ' + D.asOf + '</div></div></div>' +
+    html += '<section class="panel" id="tchs"><div class="qhead"><div><div class="l"><h2>Twin Composite Health Score</h2></div><div class="note">Most recent result per member, ' + F.first + ' to ' + D.asOf + '</div></div></div>' +
       '<div class="kpis k4">' +
-      kpi('', 'Members scanned', n(F.mem), n(F.all) + ' people scanned in all, including camps and onboarding') +
-      kpi('', 'Scanned in last 90 days', n(F.mem90), 'Members with a scan from ' + F.from90 + ' to ' + D.asOf) +
+      kpi('', 'Members with a score', n(F.mem), n(F.all) + ' people in all, including camps and onboarding') +
+      kpi('', 'Last 90 days', n(F.mem90), 'Members with a score from ' + F.from90 + ' to ' + D.asOf) +
       kpi('', 'BMI 25 or above', pc(F.bmi25, F.mem), n(F.bmi25) + ' members') +
       kpi('p', 'HRV (SDNN) below 50 ms', pc(F.sdnnLow, F.sdnnN), n(F.sdnnLow) + ' of ' + n(F.sdnnN) + ' members with HRV measured') +
-      '</div><div class="sub-h"><h3>Face-scan measures — members</h3><span class="note">Camera-based estimates · latest scan per member</span></div><div class="tiles sm">' + vitalTiles(F.vitals) + '</div>' +
+      '</div><div class="tiles sm mt">' + vitalTiles(F.vitals) + '</div>' +
       '<div class="card mt"><h4>Twin Composite Health Score bands</h4><p class="cs">Higher is better</p>' + barRows(F.bands, F.mem) + '</div>' +
-      '<div class="defs"><p><b>Face scan:</b> only people with a Twin member ID are counted as members. <b>Twin Composite Health Score:</b> the overall score from the face scan.</p></div></section>';
+      '<div class="defs"><p><b>Members:</b> only people with a Twin member ID are counted. <b>Twin Composite Health Score:</b> the overall score, 0 to 100; higher is better.</p></div></section>';
 
     html += '<div class="foot">Illustrative projection for a health plan with ' + n(L.live) + ' covered adults. Member counts, the business split and the time-in-programme mix are illustrative, built from Twin India programme results as of ' + D.asOf + '; outcome percentages, averages and retention rates are the programme\'s actual results. Test and demo records excluded. Percentages are rounded to one decimal; every group adds up to 100%.</div>';
     document.getElementById('content').innerHTML = html;
